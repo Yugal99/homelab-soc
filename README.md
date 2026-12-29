@@ -25,6 +25,10 @@ A small security monitoring lab where I attack my own machines, detect the activ
 | Metasploitable2 | Deliberately vulnerable Linux target, isolated on a host-only network |
 | Windows Server 2016 | Deliberately unpatched Windows target, isolated on a host-only network |
 
+## Network build
+
+[Segmented network with pfSense, VLANs, Suricata and Wazuh](network/README.md): a physical firewall and switch setup with isolation testing.
+
 ## Scenarios
 
 ### Detection (monitored hosts, via Wazuh/Suricata)

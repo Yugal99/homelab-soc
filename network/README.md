@@ -2,6 +2,8 @@
 
 A physical lab behind my home router: a pfSense firewall on a 4-port mini PC, a managed switch with three VLANs, Suricata for detection and Wazuh for log collection.
 
+![The lab: ThinkPad T480 showing Wazuh, next to the eero router, the pfSense mini PC and the TP-Link switch](screenshots/00-lab-setup.jpg)
+
 ```mermaid
 flowchart TD
   A[eero home router<br>192.168.4.0/22] --> B[pfSense CE 2.9.2<br>Suricata, alert only]
@@ -56,6 +58,12 @@ pfSense syslog (UDP 514) → [rsyslog](config/99-pfsense.conf) → log file → 
 The pfSense logs arriving in Wazuh. This free-text search for `suricata` also matches pfSense web interface logs, so the count is not an alert count.
 
 ![pfSense logs in Wazuh Discover](screenshots/07-wazuh-discover.png)
+
+Suricata alerts reach Wazuh too. Searching `process.name: suricata` returns them, for example this one from the T480 to pfSense:
+
+```
+[1:2200025:2] SURICATA ICMPv4 unknown code [Classification: Generic Protocol Command Decode] [Priority: 3] {ICMP} 10.10.20.10 -> 10.10.20.1
+```
 
 ## Problems I solved
 

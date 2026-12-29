@@ -53,6 +53,10 @@ pfSense syslog (UDP 514) → [rsyslog](config/99-pfsense.conf) → log file → 
 
 ![pfSense remote logging](screenshots/06-pfsense-remote-logging.png)
 
+The pfSense logs arriving in Wazuh. This free-text search for `suricata` also matches pfSense web interface logs, so the count is not an alert count.
+
+![pfSense logs in Wazuh Discover](screenshots/07-wazuh-discover.png)
+
 ## Problems I solved
 
 | Problem | Cause | Fix |
